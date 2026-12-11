@@ -190,7 +190,7 @@ class MainActivity : ComponentActivity() {
     private fun handleExternalLaunchIntent(intent: Intent) {
         if (isLocalTvPairUri(intent.data) && !hasAndroidLocalNetworkAccess()) {
             pendingLocalNetworkIntent = intent
-            localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+            localNetworkPermissionLauncher.launch(ANDROID_LOCAL_NETWORK_PERMISSION)
             return
         }
         viewModel.handleExternalLaunchIntent(intent)

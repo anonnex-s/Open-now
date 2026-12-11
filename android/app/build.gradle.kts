@@ -44,11 +44,7 @@ val liveQueueBannerAdUnit = "ca-app-pub-7122298728977161/4335216154"
 
 android {
     namespace = "com.opencloudgaming.opennow"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 1
-        }
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.opencloudgaming.opennow"
@@ -56,7 +52,7 @@ android {
         // Android 17
         // target changes are audited; LAN access is permission-gated at its feature boundary.
         //noinspection EditedTargetSdkVersion
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 223
         versionName = "2.6.6-keys.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

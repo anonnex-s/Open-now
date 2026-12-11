@@ -396,7 +396,7 @@ internal fun TvPhonePairingPanel(
                 if (context.hasAndroidLocalNetworkAccess()) {
                     viewModel.startLocalTvConnector()
                 } else {
-                    localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+                    localNetworkPermissionLauncher.launch(ANDROID_LOCAL_NETWORK_PERMISSION)
                 }
             },
             enabled = !connector.busy,

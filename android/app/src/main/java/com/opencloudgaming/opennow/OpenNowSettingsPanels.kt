@@ -561,7 +561,7 @@ internal fun LocalTvSettingsPanel(
             performLocalNetworkAction(action)
         } else {
             pendingLocalNetworkAction = action
-            localNetworkPermissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+            localNetworkPermissionLauncher.launch(ANDROID_LOCAL_NETWORK_PERMISSION)
         }
     }
     LaunchedEffect(state.androidTvProfile) {
