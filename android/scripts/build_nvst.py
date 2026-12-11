@@ -18,6 +18,8 @@ if not cmake:
     # Prefer the SDK copy so a Visual Studio developer shell cannot silently select
     # its host CMake for an Android cross-build.
     candidates = list((ndk.parents[1] / 'cmake').glob('*/bin/cmake' + ('.exe' if os.name == 'nt' else '')))
+    # CMake 4 removes compatibility needed by the vendored Opus CMake project.
+    candidates = [p for p in candidates if int(p.parents[1].name.split('.')[0]) < 4]
     if candidates:
         cmake = str(max(candidates, key=lambda p: tuple(int(v) for v in p.parents[1].name.split('.') if v.isdigit())))
 if not cmake:
