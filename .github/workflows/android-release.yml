@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build OpenNOW Android APK
 
 on:
   push:
@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -27,23 +28,29 @@ jobs:
         with:
           packages: platform-tools
 
-      - name: Install Android platform
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install Android build packages
+        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" "cmake;3.22.1" "ndk;27.2.12479018"
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android,i686-linux-android
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug
+      - name: Test and build APK
+        working-directory: android
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug --no-daemon --console=plain
 
       - name: Name APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk "OpenNow-Controls-${GITHUB_REF_NAME}-debug.apk"
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "OpenNOW-Android-${GITHUB_REF_NAME}.apk"
 
       - name: Save APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OpenNow-Controls-${{ github.ref_name }}-debug
-          path: OpenNow-Controls-${{ github.ref_name }}-debug.apk
+          name: OpenNOW-Android-${{ github.ref_name }}
+          path: OpenNOW-Android-${{ github.ref_name }}.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -51,10 +58,10 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: Open Now Controls ${{ github.ref_name }} (preview)
+          name: OpenNOW Android ${{ github.ref_name }} — keyboard controls
           body: |
-            Install the attached debug APK on your Android device.
+            OpenNOW community Android build with the configurable keyboard/mouse touch overlay enabled by default for new installations.
 
-            This is a UI prototype only. It does not control GeForce NOW or report real stream FPS.
-          files: OpenNow-Controls-${{ github.ref_name }}-debug.apk
+            Existing OpenNOW installs signed by another key must be uninstalled first. This APK targets the same application ID and will not update the upstream-signed app in place.
+          files: OpenNOW-Android-${{ github.ref_name }}.apk
           prerelease: true

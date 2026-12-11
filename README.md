@@ -1,32 +1,38 @@
-# Open Now Controls — Android UI prototype
+# OpenNOW Android — keyboard controls build
 
-An Android touch-control editor prototype for a 32-bit Redmi A2+ class device.
-The screen previews draggable controls, label/key customization, sizing,
-opacity, and an FPS demo badge.
+This repository contains the Android OpenNOW client for GeForce NOW, based on the
+MIT-licensed [OpenCloudGaming/OpenNOW `android-native` branch](https://github.com/OpenCloudGaming/OpenNOW/tree/android-native).
+The app's built-in keyboard/mouse touch overlay is enabled by default for new
+installations. Existing saved layouts and input choices remain unchanged.
 
-## Important limitations
-
-- This is a UI prototype. It does not overlay GeForce NOW or send inputs to
-  another app. Android does not let a regular app inject arbitrary game
-  touch/keyboard input into another app without an appropriate supported
-  input/accessibility mechanism.
-- The FPS label is sample UI only; it does not read GeForce NOW's actual stream
-  frame rate.
-- The preview background is illustrative and does not copy GeForce NOW assets
-  or screens.
-
-## Build
-
-Run `./gradlew assembleDebug` or open this directory in Android Studio. The
-project uses Java, has no external runtime dependencies, and supports Android
-6.0+ (API 23+). An Android SDK is required to build/install the APK.
-
-Pushing a `v*` tag builds a debug APK and attaches it to a prerelease on GitHub
-Releases. The workflow can also be started manually; that run provides the APK
-as a downloadable Actions artifact.
+The stream editor lets you add keyboard or mouse buttons, choose the action for
+each button, drag it to position, and customize its label, icon, shape, size,
+and opacity. Buttons send input through OpenNOW's streaming client; they are not
+a separate overlay app.
 
 ## Install
 
-Download the APK from the latest prerelease, open it on the Android device, and
-allow installation from that source if Android prompts. The app is currently a
-test prototype, not a production GeForce NOW controller.
+Download the APK from this repository's latest GitHub prerelease and install it
+on the phone. The build includes the 32-bit ARM (`armeabi-v7a`) ABI needed by
+the Redmi A2+.
+
+Because Android only allows an app update when the signing certificate matches,
+installing this community build over the Play Store/OpenNOW-signed app will not
+work. Uninstall the existing OpenNOW app first, then install this APK. Uninstalling
+removes that app's locally saved settings.
+
+## Build
+
+Open `android/` in Android Studio, or run:
+
+```sh
+cd android
+./gradlew :app:testDebugUnitTest :app:assembleDebug
+```
+
+The GitHub Actions workflow runs the tests, builds the APK, and attaches it to
+prereleases created from `v*` tags.
+
+## License
+
+OpenNOW source is provided under the MIT license. See [LICENSE](LICENSE).
