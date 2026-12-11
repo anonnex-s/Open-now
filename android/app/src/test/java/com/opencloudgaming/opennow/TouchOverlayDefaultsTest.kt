@@ -3,23 +3,22 @@ package com.opencloudgaming.opennow
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.encodeToString
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TouchOverlayDefaultsTest {
     @Test
-    fun freshAndLegacyInstallsUseBothGamepadSticks() {
+    fun freshAndLegacyInstallsEnableKeyboardOverlayAndKeepGamepadSticksAvailable() {
         for (playStoreRelease in listOf(false, true)) {
             for (raw in listOf(null, "{}", """{"androidTouch":{}}""")) {
                 val touch = loadAndroidSettings(raw, playStoreRelease).androidTouch
 
                 assertTrue(touch.enabled)
-                assertFalse(touch.keyboardModeEnabled)
+                assertTrue(touch.keyboardModeEnabled)
                 assertEquals(TouchAimMode.LockJoystick, touch.aimMode)
                 assertTrue(touch.isControlVisible(TouchControlGroup.LeftStick))
                 assertTrue(touch.isControlVisible(TouchControlGroup.RightStick))
-                assertFalse(keyboardOverlayEnabledForStream(touch.keyboardModeEnabled, StreamInputMode.KeyboardMouse))
+                assertTrue(keyboardOverlayEnabledForStream(touch.keyboardModeEnabled, StreamInputMode.KeyboardMouse))
             }
         }
     }
@@ -48,7 +47,7 @@ class TouchOverlayDefaultsTest {
     }
 
     @Test
-    fun launchInputChoiceAndConnectedDevicesDoNotOptIntoKeyboardOverlay() = runBlocking {
+    fun launchInputChoiceAndConnectedDevicesOnlyShowKeyboardOverlayInKeyboardMouseMode() = runBlocking {
         for (nativeTouchAvailable in listOf(false, true)) {
             for (connected in listOf(false, true)) {
                 for (rememberedMode in listOf(null) + StreamInputMode.entries) {
@@ -60,9 +59,12 @@ class TouchOverlayDefaultsTest {
                         rememberedMode = rememberedMode,
                     ) { error("No launch prompt was requested") }
 
-                    assertFalse(keyboardOverlayEnabledForStream(settings.androidTouch.keyboardModeEnabled, mode))
+                    assertEquals(
+                        mode == StreamInputMode.KeyboardMouse,
+                        keyboardOverlayEnabledForStream(settings.androidTouch.keyboardModeEnabled, mode),
+                    )
                     val reloaded = loadAndroidSettings(OpenNowJson.encodeToString(settings), playStoreRelease = false)
-                    assertFalse(reloaded.androidTouch.keyboardModeEnabled)
+                    assertTrue(reloaded.androidTouch.keyboardModeEnabled)
                 }
             }
         }
