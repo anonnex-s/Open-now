@@ -17,6 +17,16 @@ opacity, and an FPS demo badge.
 
 ## Build
 
-Open this directory in Android Studio and run the `app` configuration. The
+Run `./gradlew assembleDebug` or open this directory in Android Studio. The
 project uses Java, has no external runtime dependencies, and supports Android
 6.0+ (API 23+). An Android SDK is required to build/install the APK.
+
+Pushing a `v*` tag builds a debug APK and attaches it to a prerelease on GitHub
+Releases. The workflow can also be started manually; that run provides the APK
+as a downloadable Actions artifact.
+
+## Install
+
+Download the APK from the latest prerelease, open it on the Android device, and
+allow installation from that source if Android prompts. The app is currently a
+test prototype, not a production GeForce NOW controller.
